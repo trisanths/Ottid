@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ottid - Sign up</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171412;
+      --paper: #f7f1ea;
+      --field: #fffaf4;
+      --accent: #ff5c35;
+      --mint: #b8e2cb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(90deg, rgba(23,20,18,.06) 1px, transparent 1px) 0 0 / 38px 38px,
+        linear-gradient(0deg, rgba(23,20,18,.05) 1px, transparent 1px) 0 0 / 38px 38px,
+        var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      padding: 28px;
+    }
+    main {
+      width: min(100%, 840px);
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(320px, 1fr);
+      gap: 36px;
+      align-items: end;
+    }
+    .mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(4rem, 18vw, 9rem);
+      line-height: .76;
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .copy {
+      max-width: 340px;
+      margin-top: 22px;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    form {
+      background: var(--field);
+      border: 2px solid var(--ink);
+      box-shadow: 12px 12px 0 var(--ink);
+      padding: 28px;
+    }
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      min-height: 52px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      padding: 12px 14px;
+      font: 18px/1.2 "Segoe UI", Tahoma, sans-serif;
+      outline: none;
+    }
+    input:focus { box-shadow: 0 0 0 4px var(--mint); }
+    .consent {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.45;
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 600;
+    }
+    .consent input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); }
+    button {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 22px;
+      border: 2px solid var(--ink);
+      background: var(--accent);
+      color: var(--ink);
+      font: 900 18px/1 "Segoe UI", Tahoma, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .err {
+      border-left: 5px solid var(--accent);
+      background: #fff;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+    @media (max-width: 760px) {
+      body { place-items: start center; padding: 24px 18px; }
+      main { grid-template-columns: 1fr; gap: 22px; }
+      form { box-shadow: 8px 8px 0 var(--ink); padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-label="Ottid">
+      <h1 class="mark">Ottid</h1>
+      <p class="copy">Drop your name and WhatsApp number. We will message you and build the first draft of who you might actually click with.</p>
+    </section>
+
+    <form method="post" action="/signup">
+      {% if error %}<p class="err">{{ error }}</p>{% endif %}
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required maxlength="80" autocomplete="given-name" />
+
+      <label for="phone">WhatsApp number</label>
+      <input id="phone" name="phone" type="tel" required placeholder="+1 555 555 0123" autocomplete="tel" />
+
+      <label class="consent">
+        <input type="checkbox" name="whatsapp_consent" required />
+        <span>I agree to receive WhatsApp messages from Ottid through Twilio. Msg &amp; data rates may apply.</span>
+      </label>
+
+      <button type="submit">Message me</button>
+    </form>
+  </main>
+</body>
+</html>

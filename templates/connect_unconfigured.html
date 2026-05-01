@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ottid - {{ platform }} setup</title>
+  <style>
+    body { background:#f8f3ed; color:#161412; font-family: Georgia, "Times New Roman", serif; margin:0; }
+    main { max-width: 560px; margin: 12vh auto; padding: 0 24px; }
+    h1 { font-size: clamp(2rem, 8vw, 4rem); line-height: .95; margin: 0 0 18px; }
+    p { font: 16px/1.6 "Segoe UI", sans-serif; }
+    code { background:#fff; border:1px solid #d8cec3; border-radius:6px; padding:2px 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{{ platform }} is ready for credentials.</h1>
+    <p>Add this callback URL in the {{ platform }} developer console, then add the client credentials to <code>.env</code>.</p>
+    <p><code>{{ callback }}</code></p>
+    <p>Requested scopes: <code>{{ scopes }}</code></p>
+  </main>
+</body>
+</html>
